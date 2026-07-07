@@ -1,0 +1,17 @@
+[
+  {
+    "customer_id": "c1",
+    "customer_email": "not-an-email",
+    "customer_name": "A",
+    "subject": "x",
+    "description": "too short"
+  },
+  {
+    "customer_id": "c2",
+    "customer_email": "b@example.com",
+    "customer_name": "B",
+    "subject": "ok subject",
+    "description": "a fine description here",
+    "category": "not_a_real_category"
+  }
+]

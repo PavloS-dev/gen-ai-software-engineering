@@ -1,0 +1,22 @@
+[
+  {
+    "customer_id": "cust-1",
+    "customer_email": "alice@example.com",
+    "customer_name": "Alice A",
+    "subject": "Cannot log in",
+    "description": "I forgot my password and cannot log in to my account",
+    "category": "account_access",
+    "priority": "high",
+    "tags": ["login"],
+    "metadata": {"source": "web_form", "browser": "Chrome", "device_type": "desktop"}
+  },
+  {
+    "customer_id": "cust-2",
+    "customer_email": "bob@example.com",
+    "customer_name": "Bob B",
+    "subject": "App crashes on launch",
+    "description": "The application crashes every time I open it on my phone",
+    "tags": ["crash"],
+    "metadata": {"source": "api", "device_type": "mobile"}
+  }
+]

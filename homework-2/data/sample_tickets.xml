@@ -1,0 +1,476 @@
+<tickets>
+  <ticket>
+    <customer_id>cust-1000</customer_id>
+    <customer_email>customer0@example.com</customer_email>
+    <customer_name>Customer 0</customer_name>
+    <subject>Can't log in to my account (#0)</subject>
+    <description>I keep getting an error when I try to log in with my password, can you help?</description>
+    <category>account_access</category>
+    <priority>medium</priority>
+    <status>new</status>
+    <tags><tag>sample</tag><tag>account_access</tag></tags>
+    <metadata>
+      <source>web_form</source>
+      <device_type>tablet</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>cust-1001</customer_id>
+    <customer_email>customer1@example.com</customer_email>
+    <customer_name>Customer 1</customer_name>
+    <subject>Locked out - can't access account (#1)</subject>
+    <description>This is critical, I can't access my account and need to submit a report today.</description>
+    <category>account_access</category>
+    <priority>urgent</priority>
+    <status>new</status>
+    <tags><tag>sample</tag><tag>account_access</tag></tags>
+    <metadata>
+      <source>email</source>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>cust-1002</customer_id>
+    <customer_email>customer2@example.com</customer_email>
+    <customer_name>Customer 2</customer_name>
+    <subject>2FA code not arriving (#2)</subject>
+    <description>I never receive the two-factor authentication code by SMS.</description>
+    <category>account_access</category>
+    <priority>medium</priority>
+    <status>new</status>
+    <tags><tag>sample</tag><tag>account_access</tag></tags>
+    <metadata>
+      <source>web_form</source>
+      <browser>Chrome</browser>
+      <device_type>tablet</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>cust-1003</customer_id>
+    <customer_email>customer3@example.com</customer_email>
+    <customer_name>Customer 3</customer_name>
+    <subject>Suggestion for password reset flow (#3)</subject>
+    <description>Minor suggestion: the forgot password email could be clearer.</description>
+    <category>account_access</category>
+    <priority>low</priority>
+    <status>new</status>
+    <tags><tag>sample</tag><tag>account_access</tag></tags>
+    <metadata>
+      <source>web_form</source>
+      <browser>Firefox</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>cust-1004</customer_id>
+    <customer_email>customer4@example.com</customer_email>
+    <customer_name>Customer 4</customer_name>
+    <subject>App crashes on startup (#4)</subject>
+    <description>The app crashes every time I open it, this is blocking my whole team.</description>
+    <category>technical_issue</category>
+    <priority>high</priority>
+    <status>new</status>
+    <tags><tag>sample</tag><tag>technical_issue</tag></tags>
+    <metadata>
+      <source>web_form</source>
+      <browser>Safari</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>cust-1005</customer_id>
+    <customer_email>customer5@example.com</customer_email>
+    <customer_name>Customer 5</customer_name>
+    <subject>Error message on checkout page (#5)</subject>
+    <description>I get an error when trying to check out, not sure what it means.</description>
+    <category>technical_issue</category>
+    <priority>medium</priority>
+    <status>new</status>
+    <tags><tag>sample</tag><tag>technical_issue</tag></tags>
+    <metadata>
+      <source>phone</source>
+      <browser>Firefox</browser>
+      <device_type>mobile</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>cust-1006</customer_id>
+    <customer_email>customer6@example.com</customer_email>
+    <customer_name>Customer 6</customer_name>
+    <subject>Dashboard totals are wrong (#6)</subject>
+    <description>Steps to reproduce: load dashboard, expected behavior is totals match invoices, actual behavior shows zero.</description>
+    <category>bug_report</category>
+    <priority>high</priority>
+    <status>new</status>
+    <tags><tag>sample</tag><tag>bug_report</tag></tags>
+    <metadata>
+      <source>chat</source>
+      <browser>Firefox</browser>
+      <device_type>tablet</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>cust-1007</customer_id>
+    <customer_email>customer7@example.com</customer_email>
+    <customer_name>Customer 7</customer_name>
+    <subject>Regression in export feature (#7)</subject>
+    <description>This used to work last week; steps to reproduce: export report as CSV, it now downloads an empty file.</description>
+    <category>bug_report</category>
+    <priority>medium</priority>
+    <status>new</status>
+    <tags><tag>sample</tag><tag>bug_report</tag></tags>
+    <metadata>
+      <source>email</source>
+      <device_type>tablet</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>cust-1008</customer_id>
+    <customer_email>customer8@example.com</customer_email>
+    <customer_name>Customer 8</customer_name>
+    <subject>Question about last invoice (#8)</subject>
+    <description>Can you explain the charge on my last invoice? I don't recognize one line item.</description>
+    <category>billing_question</category>
+    <priority>medium</priority>
+    <status>new</status>
+    <tags><tag>sample</tag><tag>billing_question</tag></tags>
+    <metadata>
+      <source>chat</source>
+      <browser>Firefox</browser>
+      <device_type>mobile</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>cust-1009</customer_id>
+    <customer_email>customer9@example.com</customer_email>
+    <customer_name>Customer 9</customer_name>
+    <subject>Overcharged on subscription (#9)</subject>
+    <description>I was overcharged for my subscription this month, this is important and needs a refund asap.</description>
+    <category>billing_question</category>
+    <priority>high</priority>
+    <status>new</status>
+    <tags><tag>sample</tag><tag>billing_question</tag></tags>
+    <metadata>
+      <source>chat</source>
+      <browser>Firefox</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>cust-1010</customer_id>
+    <customer_email>customer10@example.com</customer_email>
+    <customer_name>Customer 10</customer_name>
+    <subject>Suggestion: dark mode (#10)</subject>
+    <description>It would be nice to have a dark mode option, just a minor cosmetic suggestion.</description>
+    <category>feature_request</category>
+    <priority>low</priority>
+    <status>new</status>
+    <tags><tag>sample</tag><tag>feature_request</tag></tags>
+    <metadata>
+      <source>web_form</source>
+      <browser>Edge</browser>
+      <device_type>mobile</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>cust-1011</customer_id>
+    <customer_email>customer11@example.com</customer_email>
+    <customer_name>Customer 11</customer_name>
+    <subject>Please add CSV export (#11)</subject>
+    <description>Feature request: please add support for exporting data to CSV.</description>
+    <category>feature_request</category>
+    <priority>medium</priority>
+    <status>new</status>
+    <tags><tag>sample</tag><tag>feature_request</tag></tags>
+    <metadata>
+      <source>chat</source>
+      <browser>Edge</browser>
+      <device_type>mobile</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>cust-1012</customer_id>
+    <customer_email>customer12@example.com</customer_email>
+    <customer_name>Customer 12</customer_name>
+    <subject>General feedback (#12)</subject>
+    <description>Just wanted to say the new UI looks nice, no specific issue to report.</description>
+    <category>other</category>
+    <priority>medium</priority>
+    <status>new</status>
+    <tags><tag>sample</tag><tag>other</tag></tags>
+    <metadata>
+      <source>web_form</source>
+      <browser>Chrome</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>cust-1013</customer_id>
+    <customer_email>customer13@example.com</customer_email>
+    <customer_name>Customer 13</customer_name>
+    <subject>Production down for our team (#13)</subject>
+    <description>Production down, this is a security concern and critical for our business.</description>
+    <category>technical_issue</category>
+    <priority>urgent</priority>
+    <status>new</status>
+    <tags><tag>sample</tag><tag>technical_issue</tag></tags>
+    <metadata>
+      <source>chat</source>
+      <browser>Safari</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>cust-1014</customer_id>
+    <customer_email>customer14@example.com</customer_email>
+    <customer_name>Customer 14</customer_name>
+    <subject>Can't log in to my account (#14)</subject>
+    <description>I keep getting an error when I try to log in with my password, can you help?</description>
+    <category>account_access</category>
+    <priority>medium</priority>
+    <status>new</status>
+    <tags><tag>sample</tag><tag>account_access</tag></tags>
+    <metadata>
+      <source>email</source>
+      <browser>Firefox</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>cust-1015</customer_id>
+    <customer_email>customer15@example.com</customer_email>
+    <customer_name>Customer 15</customer_name>
+    <subject>Locked out - can't access account (#15)</subject>
+    <description>This is critical, I can't access my account and need to submit a report today.</description>
+    <category>account_access</category>
+    <priority>urgent</priority>
+    <status>new</status>
+    <tags><tag>sample</tag><tag>account_access</tag></tags>
+    <metadata>
+      <source>phone</source>
+      <browser>Edge</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>cust-1016</customer_id>
+    <customer_email>customer16@example.com</customer_email>
+    <customer_name>Customer 16</customer_name>
+    <subject>2FA code not arriving (#16)</subject>
+    <description>I never receive the two-factor authentication code by SMS.</description>
+    <category>account_access</category>
+    <priority>medium</priority>
+    <status>new</status>
+    <tags><tag>sample</tag><tag>account_access</tag></tags>
+    <metadata>
+      <source>chat</source>
+      <browser>Firefox</browser>
+      <device_type>mobile</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>cust-1017</customer_id>
+    <customer_email>customer17@example.com</customer_email>
+    <customer_name>Customer 17</customer_name>
+    <subject>Suggestion for password reset flow (#17)</subject>
+    <description>Minor suggestion: the forgot password email could be clearer.</description>
+    <category>account_access</category>
+    <priority>low</priority>
+    <status>new</status>
+    <tags><tag>sample</tag><tag>account_access</tag></tags>
+    <metadata>
+      <source>chat</source>
+      <browser>Firefox</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>cust-1018</customer_id>
+    <customer_email>customer18@example.com</customer_email>
+    <customer_name>Customer 18</customer_name>
+    <subject>App crashes on startup (#18)</subject>
+    <description>The app crashes every time I open it, this is blocking my whole team.</description>
+    <category>technical_issue</category>
+    <priority>high</priority>
+    <status>new</status>
+    <tags><tag>sample</tag><tag>technical_issue</tag></tags>
+    <metadata>
+      <source>chat</source>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>cust-1019</customer_id>
+    <customer_email>customer19@example.com</customer_email>
+    <customer_name>Customer 19</customer_name>
+    <subject>Error message on checkout page (#19)</subject>
+    <description>I get an error when trying to check out, not sure what it means.</description>
+    <category>technical_issue</category>
+    <priority>medium</priority>
+    <status>new</status>
+    <tags><tag>sample</tag><tag>technical_issue</tag></tags>
+    <metadata>
+      <source>web_form</source>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>cust-1020</customer_id>
+    <customer_email>customer20@example.com</customer_email>
+    <customer_name>Customer 20</customer_name>
+    <subject>Dashboard totals are wrong (#20)</subject>
+    <description>Steps to reproduce: load dashboard, expected behavior is totals match invoices, actual behavior shows zero.</description>
+    <category>bug_report</category>
+    <priority>high</priority>
+    <status>new</status>
+    <tags><tag>sample</tag><tag>bug_report</tag></tags>
+    <metadata>
+      <source>web_form</source>
+      <browser>Firefox</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>cust-1021</customer_id>
+    <customer_email>customer21@example.com</customer_email>
+    <customer_name>Customer 21</customer_name>
+    <subject>Regression in export feature (#21)</subject>
+    <description>This used to work last week; steps to reproduce: export report as CSV, it now downloads an empty file.</description>
+    <category>bug_report</category>
+    <priority>medium</priority>
+    <status>new</status>
+    <tags><tag>sample</tag><tag>bug_report</tag></tags>
+    <metadata>
+      <source>chat</source>
+      <browser>Edge</browser>
+      <device_type>mobile</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>cust-1022</customer_id>
+    <customer_email>customer22@example.com</customer_email>
+    <customer_name>Customer 22</customer_name>
+    <subject>Question about last invoice (#22)</subject>
+    <description>Can you explain the charge on my last invoice? I don't recognize one line item.</description>
+    <category>billing_question</category>
+    <priority>medium</priority>
+    <status>new</status>
+    <tags><tag>sample</tag><tag>billing_question</tag></tags>
+    <metadata>
+      <source>email</source>
+      <browser>Edge</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>cust-1023</customer_id>
+    <customer_email>customer23@example.com</customer_email>
+    <customer_name>Customer 23</customer_name>
+    <subject>Overcharged on subscription (#23)</subject>
+    <description>I was overcharged for my subscription this month, this is important and needs a refund asap.</description>
+    <category>billing_question</category>
+    <priority>high</priority>
+    <status>new</status>
+    <tags><tag>sample</tag><tag>billing_question</tag></tags>
+    <metadata>
+      <source>email</source>
+      <browser>Edge</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>cust-1024</customer_id>
+    <customer_email>customer24@example.com</customer_email>
+    <customer_name>Customer 24</customer_name>
+    <subject>Suggestion: dark mode (#24)</subject>
+    <description>It would be nice to have a dark mode option, just a minor cosmetic suggestion.</description>
+    <category>feature_request</category>
+    <priority>low</priority>
+    <status>new</status>
+    <tags><tag>sample</tag><tag>feature_request</tag></tags>
+    <metadata>
+      <source>chat</source>
+      <browser>Safari</browser>
+      <device_type>mobile</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>cust-1025</customer_id>
+    <customer_email>customer25@example.com</customer_email>
+    <customer_name>Customer 25</customer_name>
+    <subject>Please add CSV export (#25)</subject>
+    <description>Feature request: please add support for exporting data to CSV.</description>
+    <category>feature_request</category>
+    <priority>medium</priority>
+    <status>new</status>
+    <tags><tag>sample</tag><tag>feature_request</tag></tags>
+    <metadata>
+      <source>api</source>
+      <browser>Edge</browser>
+      <device_type>tablet</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>cust-1026</customer_id>
+    <customer_email>customer26@example.com</customer_email>
+    <customer_name>Customer 26</customer_name>
+    <subject>General feedback (#26)</subject>
+    <description>Just wanted to say the new UI looks nice, no specific issue to report.</description>
+    <category>other</category>
+    <priority>medium</priority>
+    <status>new</status>
+    <tags><tag>sample</tag><tag>other</tag></tags>
+    <metadata>
+      <source>phone</source>
+      <browser>Edge</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>cust-1027</customer_id>
+    <customer_email>customer27@example.com</customer_email>
+    <customer_name>Customer 27</customer_name>
+    <subject>Production down for our team (#27)</subject>
+    <description>Production down, this is a security concern and critical for our business.</description>
+    <category>technical_issue</category>
+    <priority>urgent</priority>
+    <status>new</status>
+    <tags><tag>sample</tag><tag>technical_issue</tag></tags>
+    <metadata>
+      <source>email</source>
+      <browser>Safari</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>cust-1028</customer_id>
+    <customer_email>customer28@example.com</customer_email>
+    <customer_name>Customer 28</customer_name>
+    <subject>Can't log in to my account (#28)</subject>
+    <description>I keep getting an error when I try to log in with my password, can you help?</description>
+    <category>account_access</category>
+    <priority>medium</priority>
+    <status>new</status>
+    <tags><tag>sample</tag><tag>account_access</tag></tags>
+    <metadata>
+      <source>web_form</source>
+      <device_type>tablet</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>cust-1029</customer_id>
+    <customer_email>customer29@example.com</customer_email>
+    <customer_name>Customer 29</customer_name>
+    <subject>Locked out - can't access account (#29)</subject>
+    <description>This is critical, I can't access my account and need to submit a report today.</description>
+    <category>account_access</category>
+    <priority>urgent</priority>
+    <status>new</status>
+    <tags><tag>sample</tag><tag>account_access</tag></tags>
+    <metadata>
+      <source>phone</source>
+      <browser>Chrome</browser>
+      <device_type>tablet</device_type>
+    </metadata>
+  </ticket>
+</tickets>

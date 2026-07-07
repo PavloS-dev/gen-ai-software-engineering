@@ -1,0 +1,17 @@
+<tickets>
+  <ticket>
+    <customer_id>cust-1</customer_id>
+    <customer_email>not-an-email</customer_email>
+    <customer_name>Alice A</customer_name>
+    <subject>x</subject>
+    <description>too short</description>
+  </ticket>
+  <ticket>
+    <customer_id>cust-2</customer_id>
+    <customer_email>bob@example.com</customer_email>
+    <customer_name>Bob B</customer_name>
+    <subject>ok subject</subject>
+    <description>a perfectly fine description</description>
+    <category>not_a_real_category</category>
+  </ticket>
+</tickets>
