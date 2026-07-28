@@ -1,3 +1,10 @@
+---
+author: Pavlo Svyntsytskyi
+version: 0.1.0
+created: 2026-04-29T23:32:05+02:00
+last-modified: 2026-07-28T19:04:43Z
+---
+
 # 🎧 Homework 2: Intelligent Customer Support System
 
 ## 📋 Overview

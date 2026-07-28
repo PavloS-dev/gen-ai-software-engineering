@@ -1,3 +1,10 @@
+---
+author: Pavlo Svyntsytskyi
+version: 0.1.0
+created: 2026-07-08T00:21:05+02:00
+last-modified: 2026-07-28T19:04:43Z
+---
+
 # API Reference
 
 Base URL: `http://localhost:8000`. Interactive Swagger docs are available at `/docs`
