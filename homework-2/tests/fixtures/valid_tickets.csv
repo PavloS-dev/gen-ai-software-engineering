@@ -1,0 +1,4 @@
+customer_id,customer_email,customer_name,subject,description,category,priority,status,assigned_to,tags,metadata_source,metadata_browser,metadata_device_type
+cust-1,alice@example.com,Alice A,Cannot log in,I forgot my password and cannot log in to my account,account_access,high,new,,login,web_form,Chrome,desktop
+cust-2,bob@example.com,Bob B,App crashes on launch,The application crashes every time I open it on my phone,technical_issue,urgent,new,,crash,api,,mobile
+cust-3,carol@example.com,Carol C,Refund request,I was charged twice for my subscription and need a refund,billing_question,medium,new,,billing,email,Safari,desktop

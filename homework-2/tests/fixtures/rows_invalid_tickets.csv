@@ -1,0 +1,3 @@
+customer_id,customer_email,customer_name,subject,description,category,priority,status,assigned_to,tags,metadata_source,metadata_browser,metadata_device_type
+cust-1,not-an-email,Alice A,Cannot log in,too short
+cust-2,bob@example.com,Bob B,App crashes,The application crashes every time I open it,not_a_category

@@ -1,0 +1,402 @@
+[
+  {
+    "customer_id": "cust-1000",
+    "customer_email": "customer0@example.com",
+    "customer_name": "Customer 0",
+    "subject": "Can't log in to my account (#0)",
+    "description": "I keep getting an error when I try to log in with my password, can you help?",
+    "category": "account_access",
+    "priority": "medium",
+    "status": "new",
+    "assigned_to": null,
+    "tags": [
+      "sample",
+      "account_access"
+    ],
+    "metadata": {
+      "source": "chat",
+      "browser": "Firefox",
+      "device_type": "mobile"
+    }
+  },
+  {
+    "customer_id": "cust-1001",
+    "customer_email": "customer1@example.com",
+    "customer_name": "Customer 1",
+    "subject": "Locked out - can't access account (#1)",
+    "description": "This is critical, I can't access my account and need to submit a report today.",
+    "category": "account_access",
+    "priority": "urgent",
+    "status": "new",
+    "assigned_to": null,
+    "tags": [
+      "sample",
+      "account_access"
+    ],
+    "metadata": {
+      "source": "web_form",
+      "browser": "Safari",
+      "device_type": "tablet"
+    }
+  },
+  {
+    "customer_id": "cust-1002",
+    "customer_email": "customer2@example.com",
+    "customer_name": "Customer 2",
+    "subject": "2FA code not arriving (#2)",
+    "description": "I never receive the two-factor authentication code by SMS.",
+    "category": "account_access",
+    "priority": "medium",
+    "status": "new",
+    "assigned_to": null,
+    "tags": [
+      "sample",
+      "account_access"
+    ],
+    "metadata": {
+      "source": "email",
+      "browser": null,
+      "device_type": "desktop"
+    }
+  },
+  {
+    "customer_id": "cust-1003",
+    "customer_email": "customer3@example.com",
+    "customer_name": "Customer 3",
+    "subject": "Suggestion for password reset flow (#3)",
+    "description": "Minor suggestion: the forgot password email could be clearer.",
+    "category": "account_access",
+    "priority": "low",
+    "status": "new",
+    "assigned_to": null,
+    "tags": [
+      "sample",
+      "account_access"
+    ],
+    "metadata": {
+      "source": "api",
+      "browser": null,
+      "device_type": "tablet"
+    }
+  },
+  {
+    "customer_id": "cust-1004",
+    "customer_email": "customer4@example.com",
+    "customer_name": "Customer 4",
+    "subject": "App crashes on startup (#4)",
+    "description": "The app crashes every time I open it, this is blocking my whole team.",
+    "category": "technical_issue",
+    "priority": "high",
+    "status": "new",
+    "assigned_to": null,
+    "tags": [
+      "sample",
+      "technical_issue"
+    ],
+    "metadata": {
+      "source": "email",
+      "browser": "Firefox",
+      "device_type": "mobile"
+    }
+  },
+  {
+    "customer_id": "cust-1005",
+    "customer_email": "customer5@example.com",
+    "customer_name": "Customer 5",
+    "subject": "Error message on checkout page (#5)",
+    "description": "I get an error when trying to check out, not sure what it means.",
+    "category": "technical_issue",
+    "priority": "medium",
+    "status": "new",
+    "assigned_to": null,
+    "tags": [
+      "sample",
+      "technical_issue"
+    ],
+    "metadata": {
+      "source": "email",
+      "browser": null,
+      "device_type": "tablet"
+    }
+  },
+  {
+    "customer_id": "cust-1006",
+    "customer_email": "customer6@example.com",
+    "customer_name": "Customer 6",
+    "subject": "Dashboard totals are wrong (#6)",
+    "description": "Steps to reproduce: load dashboard, expected behavior is totals match invoices, actual behavior shows zero.",
+    "category": "bug_report",
+    "priority": "high",
+    "status": "new",
+    "assigned_to": null,
+    "tags": [
+      "sample",
+      "bug_report"
+    ],
+    "metadata": {
+      "source": "web_form",
+      "browser": null,
+      "device_type": "mobile"
+    }
+  },
+  {
+    "customer_id": "cust-1007",
+    "customer_email": "customer7@example.com",
+    "customer_name": "Customer 7",
+    "subject": "Regression in export feature (#7)",
+    "description": "This used to work last week; steps to reproduce: export report as CSV, it now downloads an empty file.",
+    "category": "bug_report",
+    "priority": "medium",
+    "status": "new",
+    "assigned_to": null,
+    "tags": [
+      "sample",
+      "bug_report"
+    ],
+    "metadata": {
+      "source": "chat",
+      "browser": "Chrome",
+      "device_type": "desktop"
+    }
+  },
+  {
+    "customer_id": "cust-1008",
+    "customer_email": "customer8@example.com",
+    "customer_name": "Customer 8",
+    "subject": "Question about last invoice (#8)",
+    "description": "Can you explain the charge on my last invoice? I don't recognize one line item.",
+    "category": "billing_question",
+    "priority": "medium",
+    "status": "new",
+    "assigned_to": null,
+    "tags": [
+      "sample",
+      "billing_question"
+    ],
+    "metadata": {
+      "source": "api",
+      "browser": "Safari",
+      "device_type": "desktop"
+    }
+  },
+  {
+    "customer_id": "cust-1009",
+    "customer_email": "customer9@example.com",
+    "customer_name": "Customer 9",
+    "subject": "Overcharged on subscription (#9)",
+    "description": "I was overcharged for my subscription this month, this is important and needs a refund asap.",
+    "category": "billing_question",
+    "priority": "high",
+    "status": "new",
+    "assigned_to": null,
+    "tags": [
+      "sample",
+      "billing_question"
+    ],
+    "metadata": {
+      "source": "web_form",
+      "browser": "Firefox",
+      "device_type": "tablet"
+    }
+  },
+  {
+    "customer_id": "cust-1010",
+    "customer_email": "customer10@example.com",
+    "customer_name": "Customer 10",
+    "subject": "Suggestion: dark mode (#10)",
+    "description": "It would be nice to have a dark mode option, just a minor cosmetic suggestion.",
+    "category": "feature_request",
+    "priority": "low",
+    "status": "new",
+    "assigned_to": null,
+    "tags": [
+      "sample",
+      "feature_request"
+    ],
+    "metadata": {
+      "source": "web_form",
+      "browser": "Chrome",
+      "device_type": "tablet"
+    }
+  },
+  {
+    "customer_id": "cust-1011",
+    "customer_email": "customer11@example.com",
+    "customer_name": "Customer 11",
+    "subject": "Please add CSV export (#11)",
+    "description": "Feature request: please add support for exporting data to CSV.",
+    "category": "feature_request",
+    "priority": "medium",
+    "status": "new",
+    "assigned_to": null,
+    "tags": [
+      "sample",
+      "feature_request"
+    ],
+    "metadata": {
+      "source": "chat",
+      "browser": "Chrome",
+      "device_type": "tablet"
+    }
+  },
+  {
+    "customer_id": "cust-1012",
+    "customer_email": "customer12@example.com",
+    "customer_name": "Customer 12",
+    "subject": "General feedback (#12)",
+    "description": "Just wanted to say the new UI looks nice, no specific issue to report.",
+    "category": "other",
+    "priority": "medium",
+    "status": "new",
+    "assigned_to": null,
+    "tags": [
+      "sample",
+      "other"
+    ],
+    "metadata": {
+      "source": "email",
+      "browser": "Firefox",
+      "device_type": "tablet"
+    }
+  },
+  {
+    "customer_id": "cust-1013",
+    "customer_email": "customer13@example.com",
+    "customer_name": "Customer 13",
+    "subject": "Production down for our team (#13)",
+    "description": "Production down, this is a security concern and critical for our business.",
+    "category": "technical_issue",
+    "priority": "urgent",
+    "status": "new",
+    "assigned_to": null,
+    "tags": [
+      "sample",
+      "technical_issue"
+    ],
+    "metadata": {
+      "source": "chat",
+      "browser": null,
+      "device_type": "desktop"
+    }
+  },
+  {
+    "customer_id": "cust-1014",
+    "customer_email": "customer14@example.com",
+    "customer_name": "Customer 14",
+    "subject": "Can't log in to my account (#14)",
+    "description": "I keep getting an error when I try to log in with my password, can you help?",
+    "category": "account_access",
+    "priority": "medium",
+    "status": "new",
+    "assigned_to": null,
+    "tags": [
+      "sample",
+      "account_access"
+    ],
+    "metadata": {
+      "source": "api",
+      "browser": null,
+      "device_type": "tablet"
+    }
+  },
+  {
+    "customer_id": "cust-1015",
+    "customer_email": "customer15@example.com",
+    "customer_name": "Customer 15",
+    "subject": "Locked out - can't access account (#15)",
+    "description": "This is critical, I can't access my account and need to submit a report today.",
+    "category": "account_access",
+    "priority": "urgent",
+    "status": "new",
+    "assigned_to": null,
+    "tags": [
+      "sample",
+      "account_access"
+    ],
+    "metadata": {
+      "source": "chat",
+      "browser": "Firefox",
+      "device_type": "tablet"
+    }
+  },
+  {
+    "customer_id": "cust-1016",
+    "customer_email": "customer16@example.com",
+    "customer_name": "Customer 16",
+    "subject": "2FA code not arriving (#16)",
+    "description": "I never receive the two-factor authentication code by SMS.",
+    "category": "account_access",
+    "priority": "medium",
+    "status": "new",
+    "assigned_to": null,
+    "tags": [
+      "sample",
+      "account_access"
+    ],
+    "metadata": {
+      "source": "email",
+      "browser": "Safari",
+      "device_type": "mobile"
+    }
+  },
+  {
+    "customer_id": "cust-1017",
+    "customer_email": "customer17@example.com",
+    "customer_name": "Customer 17",
+    "subject": "Suggestion for password reset flow (#17)",
+    "description": "Minor suggestion: the forgot password email could be clearer.",
+    "category": "account_access",
+    "priority": "low",
+    "status": "new",
+    "assigned_to": null,
+    "tags": [
+      "sample",
+      "account_access"
+    ],
+    "metadata": {
+      "source": "api",
+      "browser": "Edge",
+      "device_type": "tablet"
+    }
+  },
+  {
+    "customer_id": "cust-1018",
+    "customer_email": "customer18@example.com",
+    "customer_name": "Customer 18",
+    "subject": "App crashes on startup (#18)",
+    "description": "The app crashes every time I open it, this is blocking my whole team.",
+    "category": "technical_issue",
+    "priority": "high",
+    "status": "new",
+    "assigned_to": null,
+    "tags": [
+      "sample",
+      "technical_issue"
+    ],
+    "metadata": {
+      "source": "chat",
+      "browser": "Chrome",
+      "device_type": "desktop"
+    }
+  },
+  {
+    "customer_id": "cust-1019",
+    "customer_email": "customer19@example.com",
+    "customer_name": "Customer 19",
+    "subject": "Error message on checkout page (#19)",
+    "description": "I get an error when trying to check out, not sure what it means.",
+    "category": "technical_issue",
+    "priority": "medium",
+    "status": "new",
+    "assigned_to": null,
+    "tags": [
+      "sample",
+      "technical_issue"
+    ],
+    "metadata": {
+      "source": "email",
+      "browser": "Chrome",
+      "device_type": "mobile"
+    }
+  }
+]

@@ -1,0 +1,3 @@
+customer_id,customer_email,customer_name,subject,description,category,priority,status,assigned_to,tags,metadata_source,metadata_browser,metadata_device_type
+c1,not-an-email,A,x,too short,,,,,,,,
+,b@example.com,,,,not_a_category,,,,,,,
