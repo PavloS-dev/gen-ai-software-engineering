@@ -1,0 +1,11 @@
+[tool.pytest.ini_options]
+addopts = "--cov=pipeline --cov=orchestrator --cov=frontend --cov=mcp --cov-report=term-missing --cov-fail-under=80"
+testpaths = ["tests"]
+
+[tool.coverage.run]
+branch = true
+
+[tool.coverage.report]
+exclude_lines = [
+    "if __name__ == .__main__.:",
+]
