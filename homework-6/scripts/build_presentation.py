@@ -20,6 +20,16 @@ MUTED_HEX = "5A5A5A"
 PAPER_HEX = "FFFFFF"
 CHECKER_LIGHT = (245, 245, 245)
 CHECKER_DARK = (25, 25, 25)
+ASPHALT = (58, 58, 58)
+LANE_LINE = (250, 210, 60)
+
+# A small cast of original, generic cartoon cars (rounded body, round eyes,
+# smiling grille) — deliberately NOT a reproduction of any specific
+# copyrighted character design (e.g. Lightning McQueen's #95/lightning-bolt
+# livery) — just a friendly, road-movie-flavored mascot in the spirit of the
+# theme. Cycles across slides so it reads as a little convoy driving through
+# the deck.
+CAR_PALETTE = [RACING_RED, (43, 108, 176), (219, 165, 32), (43, 140, 84)]
 
 # Each slide: title, optional kicker (small label above title), body = list of
 # ("bullet"|"note", text) tuples. `emoji` is appended to the title only in the
@@ -34,7 +44,7 @@ SLIDES = [
         "emoji": " 🏎️💨",
         "subtitle": "Конвеєр обробки банківських транзакцій",
         "note": "Тема презентації: Тачки (Cars) — перегони проти шахрайства",
-        "footer": "Автор: Павло Свінцицький",
+        "footer": "Автор: Павло Свинцицький",
     },
     {
         "kind": "content",
@@ -139,7 +149,7 @@ SLIDES = [
         "emoji": " 🏁🏆",
         "subtitle": "KACHOW!",
         "note": "Дякую за увагу! Деталі — у README.md, HOWTORUN.md, specification.md",
-        "footer": "Автор: Павло Свінцицький",
+        "footer": "Автор: Павло Свинцицький",
     },
 ]
 
@@ -191,9 +201,60 @@ def build_pptx() -> Path:
     def add_kicker(slide, text):
         add_text(slide, Inches(0.7), Inches(0.4), Inches(8), Inches(0.4), text, 14, RGBColor(*RACING_RED), bold=True)
 
-    for slide_data in SLIDES:
+    def add_shape(slide, shape_type, left, top, width, height, color, line=False):
+        sh = slide.shapes.add_shape(shape_type, left, top, width, height)
+        sh.fill.solid()
+        sh.fill.fore_color.rgb = RGBColor(*color)
+        if line:
+            sh.line.color.rgb = RGBColor(20, 20, 20)
+            sh.line.width = Pt(1)
+        else:
+            sh.line.fill.background()
+        sh.shadow.inherit = False
+        return sh
+
+    def add_road(slide, top, height):
+        from pptx.enum.shapes import MSO_SHAPE
+
+        add_shape(slide, MSO_SHAPE.RECTANGLE, 0, top, prs.slide_width, height, ASPHALT)
+        n_dashes = 14
+        dash_w = Emu(int(prs.slide_width / (n_dashes * 2)))
+        dash_h = Emu(int(height * 0.12))
+        dash_top = top + Emu(int((height - dash_h) / 2))
+        for i in range(n_dashes):
+            add_shape(slide, MSO_SHAPE.RECTANGLE, dash_w * (2 * i) + dash_w // 2, dash_top, dash_w, dash_h, LANE_LINE)
+
+    def add_car(slide, left, top, size, color):
+        from pptx.enum.shapes import MSO_SHAPE
+
+        w, h = size, int(size * 0.62)
+        wheel_d = int(h * 0.5)
+        # wheels first so the body slightly overlaps them (peeking-out look)
+        add_shape(slide, MSO_SHAPE.OVAL, left + int(w * 0.10), top + h - int(wheel_d * 0.6), wheel_d, wheel_d, (25, 25, 25))
+        add_shape(slide, MSO_SHAPE.OVAL, left + w - int(w * 0.10) - wheel_d, top + h - int(wheel_d * 0.6), wheel_d, wheel_d, (25, 25, 25))
+        # body
+        add_shape(slide, MSO_SHAPE.ROUNDED_RECTANGLE, left, top, w, h, color, line=True)
+        # eyes (white with dark pupils)
+        eye_d = int(h * 0.30)
+        eye_y = top + int(h * 0.18)
+        for ex in (left + int(w * 0.24), left + w - int(w * 0.24) - eye_d):
+            add_shape(slide, MSO_SHAPE.OVAL, ex, eye_y, eye_d, eye_d, (255, 255, 255))
+            pupil_d = int(eye_d * 0.42)
+            add_shape(slide, MSO_SHAPE.OVAL, ex + (eye_d - pupil_d) // 2, eye_y + int(eye_d * 0.32), pupil_d, pupil_d, (25, 25, 25))
+        # smiling grille
+        grille_w, grille_h = int(w * 0.42), int(h * 0.16)
+        add_shape(
+            slide, MSO_SHAPE.ROUNDED_RECTANGLE,
+            left + (w - grille_w) // 2, top + int(h * 0.66), grille_w, grille_h, (25, 25, 25),
+        )
+
+    for slide_index, slide_data in enumerate(SLIDES):
         slide = prs.slides.add_slide(blank)
         add_bg(slide)
+        road_top = prs.slide_height - Inches(1.05)
+        add_road(slide, road_top, Inches(0.87))
+        car_x = Inches(0.6) + Emu(int((prs.slide_width - Inches(2.2)) * ((slide_index * 3) % 5) / 4))
+        add_car(slide, car_x, road_top + Inches(0.05), Inches(1.0), CAR_PALETTE[slide_index % len(CAR_PALETTE)])
         add_checker_strip(slide, prs.slide_height - Inches(0.18))
         kind = slide_data["kind"]
 
@@ -203,7 +264,7 @@ def build_pptx() -> Path:
             add_text(slide, Inches(0.9), Inches(2.5), Inches(11.5), Inches(1.6), slide_data["title"] + slide_data["emoji"], 60, RGBColor(*RACING_RED), bold=True)
             add_text(slide, Inches(0.9), Inches(4.0), Inches(11.5), Inches(0.9), slide_data["subtitle"], 30, RGBColor(*INK), bold=True)
             add_text(slide, Inches(0.9), Inches(4.9), Inches(11.5), Inches(0.6), slide_data["note"], 16, RGBColor(*MUTED))
-            add_text(slide, Inches(0.9), Inches(6.5), Inches(11.5), Inches(0.5), slide_data["footer"], 14, RGBColor(*INK), bold=True)
+            add_text(slide, Inches(0.9), Inches(5.75), Inches(11.5), Inches(0.5), slide_data["footer"], 14, RGBColor(*INK), bold=True)
 
         elif kind == "final":
             add_checker_strip(slide, Inches(0))
@@ -211,7 +272,7 @@ def build_pptx() -> Path:
             add_text(slide, Inches(0.9), Inches(2.5), Inches(11.5), Inches(1.2), slide_data["title"], 48, RGBColor(*INK), bold=True)
             add_text(slide, Inches(0.9), Inches(3.7), Inches(11.5), Inches(1.2), slide_data["subtitle"] + slide_data["emoji"], 56, RGBColor(*RACING_RED), bold=True)
             add_text(slide, Inches(0.9), Inches(5.1), Inches(11.5), Inches(0.6), slide_data["note"], 16, RGBColor(*MUTED))
-            add_text(slide, Inches(0.9), Inches(6.5), Inches(11.5), Inches(0.5), slide_data["footer"], 14, RGBColor(*INK), bold=True)
+            add_text(slide, Inches(0.9), Inches(5.85), Inches(11.5), Inches(0.5), slide_data["footer"], 14, RGBColor(*INK), bold=True)
 
         elif kind == "track":
             add_kicker(slide, slide_data["kicker"])
@@ -246,7 +307,7 @@ def build_pptx() -> Path:
             # paragraph flow handles wrapping and spacing, so a bullet that
             # wraps to 2 lines can never overlap the row after it (unlike
             # separately-positioned textboxes at fixed y-offsets).
-            box = slide.shapes.add_textbox(Inches(1.0), Inches(2.1), Inches(11.3), Inches(5.0))
+            box = slide.shapes.add_textbox(Inches(1.0), Inches(2.1), Inches(11.3), Inches(4.0))
             tf = box.text_frame
             tf.word_wrap = True
             for i, (row_kind, text) in enumerate(slide_data["body"]):
@@ -297,6 +358,40 @@ def build_pdf() -> Path:
             pdf.set_fill_color(*(CHECKER_DARK if i % 2 == 0 else (255, 255, 255)))
             pdf.rect(i * size, y, size, size * 0.5, style="F")
 
+    def draw_road(y, h):
+        pdf.set_fill_color(*ASPHALT)
+        pdf.rect(0, y, 190, h, style="F")
+        dash_w, gap = 6, 5
+        dash_h = h * 0.14
+        dash_y = y + (h - dash_h) / 2
+        x = 3
+        pdf.set_fill_color(*LANE_LINE)
+        while x < 190:
+            pdf.rect(x, dash_y, dash_w, dash_h, style="F")
+            x += dash_w + gap
+
+    def draw_car(x, y, w, color):
+        h = w * 0.62
+        wheel_d = h * 0.5
+        pdf.set_fill_color(25, 25, 25)
+        pdf.ellipse(x + w * 0.10, y + h - wheel_d * 0.6, wheel_d, wheel_d, style="F")
+        pdf.ellipse(x + w - w * 0.10 - wheel_d, y + h - wheel_d * 0.6, wheel_d, wheel_d, style="F")
+        pdf.set_fill_color(*color)
+        pdf.set_draw_color(20, 20, 20)
+        pdf.set_line_width(0.4)
+        pdf.rect(x, y, w, h, style="FD", round_corners=True, corner_radius=h * 0.22)
+        eye_d = h * 0.30
+        eye_y = y + h * 0.18
+        for ex in (x + w * 0.24, x + w - w * 0.24 - eye_d):
+            pdf.set_fill_color(255, 255, 255)
+            pdf.ellipse(ex, eye_y, eye_d, eye_d, style="F")
+            pupil_d = eye_d * 0.42
+            pdf.set_fill_color(25, 25, 25)
+            pdf.ellipse(ex + (eye_d - pupil_d) / 2, eye_y + eye_d * 0.32, pupil_d, pupil_d, style="F")
+        grille_w, grille_h = w * 0.42, h * 0.16
+        pdf.set_fill_color(25, 25, 25)
+        pdf.rect(x + (w - grille_w) / 2, y + h * 0.66, grille_w, grille_h, style="F")
+
     def kicker(text):
         pdf.set_xy(10, 8)
         pdf.set_font("Arial", "B", 11)
@@ -332,30 +427,39 @@ def build_pdf() -> Path:
                 pdf.multi_cell(172, line_h, text)
                 y += n_lines * line_h + 0.5
 
-    for slide_data in SLIDES:
+    ROAD_Y, ROAD_H = 88, 14
+    CAR_X_POSITIONS = [8, 55, 102, 149, 30, 125]
+
+    for slide_index, slide_data in enumerate(SLIDES):
         pdf.add_page()
         kind = slide_data["kind"]
+
+        draw_road(ROAD_Y, ROAD_H)
+        draw_car(
+            CAR_X_POSITIONS[slide_index % len(CAR_X_POSITIONS)], ROAD_Y + 1, 16,
+            CAR_PALETTE[slide_index % len(CAR_PALETTE)],
+        )
 
         if kind == "title":
             checker_strip(0)
             checker_strip(102.5)
-            pdf.set_xy(10, 30)
+            pdf.set_xy(10, 22)
             pdf.set_font("Arial", "B", 12)
             pdf.set_text_color(*MUTED)
             pdf.cell(0, 6, slide_data["kicker"])
-            pdf.set_xy(10, 40)
-            pdf.set_font("Arial", "B", 44)
+            pdf.set_xy(10, 31)
+            pdf.set_font("Arial", "B", 40)
             pdf.set_text_color(*RACING_RED)
-            pdf.cell(0, 18, slide_data["title"])
-            pdf.set_xy(10, 60)
-            pdf.set_font("Arial", "B", 20)
+            pdf.cell(0, 16, slide_data["title"])
+            pdf.set_xy(10, 49)
+            pdf.set_font("Arial", "B", 18)
             pdf.set_text_color(*INK)
-            pdf.multi_cell(170, 9, slide_data["subtitle"])
-            pdf.set_xy(10, 78)
-            pdf.set_font("Arial", "", 11)
+            pdf.multi_cell(170, 8, slide_data["subtitle"])
+            pdf.set_xy(10, 64)
+            pdf.set_font("Arial", "", 10.5)
             pdf.set_text_color(*MUTED)
-            pdf.multi_cell(170, 6, slide_data["note"])
-            pdf.set_xy(10, 92)
+            pdf.multi_cell(170, 5.5, slide_data["note"])
+            pdf.set_xy(10, 79)
             pdf.set_font("Arial", "B", 10)
             pdf.set_text_color(*INK)
             pdf.cell(0, 6, slide_data["footer"])
@@ -363,23 +467,23 @@ def build_pdf() -> Path:
         elif kind == "final":
             checker_strip(0)
             checker_strip(102.5)
-            pdf.set_xy(10, 25)
+            pdf.set_xy(10, 16)
             pdf.set_font("Arial", "B", 12)
             pdf.set_text_color(*MUTED)
             pdf.cell(0, 6, slide_data["kicker"])
-            pdf.set_xy(10, 35)
-            pdf.set_font("Arial", "B", 34)
+            pdf.set_xy(10, 24)
+            pdf.set_font("Arial", "B", 30)
             pdf.set_text_color(*INK)
-            pdf.cell(0, 14, slide_data["title"])
-            pdf.set_xy(10, 52)
-            pdf.set_font("Arial", "B", 40)
+            pdf.cell(0, 12, slide_data["title"])
+            pdf.set_xy(10, 39)
+            pdf.set_font("Arial", "B", 34)
             pdf.set_text_color(*RACING_RED)
-            pdf.cell(0, 16, slide_data["subtitle"])
-            pdf.set_xy(10, 74)
-            pdf.set_font("Arial", "", 11)
+            pdf.cell(0, 14, slide_data["subtitle"])
+            pdf.set_xy(10, 58)
+            pdf.set_font("Arial", "", 10.5)
             pdf.set_text_color(*MUTED)
-            pdf.multi_cell(170, 6, slide_data["note"])
-            pdf.set_xy(10, 92)
+            pdf.multi_cell(170, 5.5, slide_data["note"])
+            pdf.set_xy(10, 79)
             pdf.set_font("Arial", "B", 10)
             pdf.set_text_color(*INK)
             pdf.cell(0, 6, slide_data["footer"])
@@ -391,7 +495,7 @@ def build_pdf() -> Path:
             n = len(stops)
             margin, gap = 10, 4
             card_w = (190 - 2 * margin - gap * (n - 1)) / n
-            card_top, card_h = 40, 55
+            card_top, card_h = 36, 46
             for i, (label, name, desc) in enumerate(stops):
                 x = margin + i * (card_w + gap)
                 pdf.set_draw_color(*RACING_RED)
