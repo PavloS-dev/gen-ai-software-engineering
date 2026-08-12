@@ -1,0 +1,15 @@
+{
+  "description": "Declarative rules for the 'custom_rules' rule_engine step. Add a rule by editing this file — no Python change and no gateway restart needed (the gateway re-reads it on every run). 'field' is a dotted path into the pipeline context (e.g. 'record.amount', 'fraud_detector.risk_level'); missing fields make a rule a no-op instead of an error, so rules stay safe to use even if the spec reorders/disables the step they depend on.",
+  "rules": [
+    {
+      "id": "large-value-secondary-review-note",
+      "if": { "field": "record.amount", "op": ">=", "value": "50000" },
+      "then": { "action": "annotate", "note": "large-value transaction — recommend secondary human review" }
+    },
+    {
+      "id": "mega-transfer-escalation",
+      "if": { "field": "record.amount", "op": ">=", "value": "1000000" },
+      "then": { "action": "override_status", "status": "rejected", "reason": "custom rule: amount exceeds the mega-transfer escalation threshold" }
+    }
+  ]
+}

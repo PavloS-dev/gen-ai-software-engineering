@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Transaction Pipeline Dashboard</title>
+<style>
+  :root {
+    color-scheme: light;
+    --surface-1:      #fcfcfb;
+    --page:           #f9f9f7;
+    --text-primary:   #0b0b0b;
+    --text-secondary: #52514e;
+    --text-muted:     #898781;
+    --gridline:       #e1e0d9;
+    --border:         rgba(11,11,11,0.10);
+    --status-good:      #0ca30c;
+    --status-warning:   #fab219;
+    --status-critical:  #d03b3b;
+    --status-good-bg:     rgba(12,163,12,0.12);
+    --status-warning-bg:  rgba(250,178,25,0.16);
+    --status-critical-bg: rgba(208,59,59,0.12);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --surface-1:      #1a1a19;
+      --page:           #0d0d0d;
+      --text-primary:   #ffffff;
+      --text-secondary: #c3c2b7;
+      --text-muted:     #898781;
+      --gridline:       #2c2c2a;
+      --border:         rgba(255,255,255,0.10);
+      --status-good-bg:     rgba(12,163,12,0.20);
+      --status-warning-bg:  rgba(250,178,25,0.20);
+      --status-critical-bg: rgba(208,59,59,0.20);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--text-primary);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .subtitle { color: var(--text-secondary); margin: 0 0 28px; font-size: 14px; }
+
+  .toolbar { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+  button {
+    font: inherit; font-weight: 600; font-size: 14px;
+    padding: 10px 18px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--text-primary); color: var(--surface-1);
+    cursor: pointer;
+  }
+  button:disabled { opacity: 0.5; cursor: default; }
+  .run-status { font-size: 13px; color: var(--text-secondary); }
+
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 28px; }
+  @media (max-width: 640px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
+  .tile {
+    background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px;
+    padding: 16px;
+  }
+  .tile .label { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+  .tile .value { font-size: 28px; font-weight: 700; font-variant-numeric: proportional-nums; }
+
+  table { width: 100%; border-collapse: collapse; background: var(--surface-1); border-radius: 10px; overflow: hidden; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+  th, td { text-align: left; padding: 10px 14px; font-size: 13px; border-bottom: 1px solid var(--gridline); white-space: nowrap; }
+  th { color: var(--text-muted); font-weight: 600; text-transform: uppercase; font-size: 11px; letter-spacing: 0.03em; }
+  td.amount { font-variant-numeric: tabular-nums; }
+  tr:last-child td { border-bottom: none; }
+  td.reason { white-space: normal; color: var(--text-secondary); min-width: 220px; }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  }
+  .badge.approved       { background: var(--status-good-bg);     color: var(--status-good); }
+  .badge.requires_review{ background: var(--status-warning-bg);  color: color-mix(in srgb, var(--status-warning) 70%, black); }
+  .badge.rejected        { background: var(--status-critical-bg); color: var(--status-critical); }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .badge.requires_review { color: var(--status-warning); }
+  }
+
+  .empty { padding: 32px; text-align: center; color: var(--text-muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Transaction Pipeline Dashboard</h1>
+  <p class="subtitle">Validation → Fraud Detection → Compliance, reading live from <code>shared/results/</code></p>
+
+  <div class="toolbar">
+    <button id="run-btn" onclick="runPipeline()">Run Pipeline</button>
+    <span class="run-status" id="run-status"></span>
+  </div>
+
+  <div class="tiles">
+    <div class="tile"><div class="label">Total Processed</div><div class="value" id="tile-total">–</div></div>
+    <div class="tile"><div class="label">✅ Approved</div><div class="value" id="tile-approved" style="color:var(--status-good)">–</div></div>
+    <div class="tile"><div class="label">⚠️ Requires Review</div><div class="value" id="tile-review" style="color:var(--status-warning)">–</div></div>
+    <div class="tile"><div class="label">⛔ Rejected</div><div class="value" id="tile-rejected" style="color:var(--status-critical)">–</div></div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Transaction</th><th>Amount</th><th>Type</th><th>Status</th><th>Reason</th></tr>
+      </thead>
+      <tbody id="results-body"></tbody>
+    </table>
+    <div class="empty" id="empty-state" style="display:none">No results yet — run the pipeline.</div>
+  </div>
+</main>
+
+<script>
+const STATUS_META = {
+  approved:        { icon: "✅", label: "Approved" },
+  requires_review: { icon: "⚠️", label: "Requires Review" },
+  rejected:        { icon: "⛔", label: "Rejected" },
+};
+
+async function loadSummary() {
+  const res = await fetch("/api/summary");
+  const summary = await res.json();
+  document.getElementById("tile-total").textContent = summary.total_processed ?? 0;
+  document.getElementById("tile-approved").textContent = summary.counts?.approved ?? 0;
+  document.getElementById("tile-review").textContent = summary.counts?.requires_review ?? 0;
+  document.getElementById("tile-rejected").textContent = summary.counts?.rejected ?? 0;
+}
+
+async function loadResults() {
+  const res = await fetch("/api/results");
+  const results = await res.json();
+  const body = document.getElementById("results-body");
+  const empty = document.getElementById("empty-state");
+  body.innerHTML = "";
+
+  if (results.length === 0) {
+    empty.style.display = "block";
+    return;
+  }
+  empty.style.display = "none";
+
+  for (const r of results) {
+    const meta = STATUS_META[r.status] || { icon: "•", label: r.status };
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${r.transaction_id}</td>
+      <td class="amount">${r.amount} ${r.currency}</td>
+      <td>${r.transaction_type ?? ""}</td>
+      <td><span class="badge ${r.status}">${meta.icon} ${meta.label}</span></td>
+      <td class="reason">${r.reason ?? ""}</td>
+    `;
+    body.appendChild(tr);
+  }
+}
+
+async function refresh() {
+  await Promise.all([loadSummary(), loadResults()]);
+}
+
+async function runPipeline() {
+  const btn = document.getElementById("run-btn");
+  const status = document.getElementById("run-status");
+  btn.disabled = true;
+  status.textContent = "Running…";
+  try {
+    await fetch("/api/run", { method: "POST" });
+    await refresh();
+    status.textContent = "Done.";
+  } catch (e) {
+    status.textContent = "Run failed — check server logs.";
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+refresh();
+</script>
+</body>
+</html>
