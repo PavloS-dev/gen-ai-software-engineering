@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "context7": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp@latest"]
+    },
+    "pipeline-status": {
+      "type": "stdio",
+      "command": ".venv/bin/python3",
+      "args": ["mcp/server.py"],
+      "env": {}
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "description": "Default step order \u2014 equivalent to homework-6's validator -> fraud_detector -> compliance sequence, plus the rule_engine microservice (evaluates config/rules.json) so custom rules run on every request without changing the baseline outcome counts. Every step is an independent HTTP microservice; the gateway only knows the order to call them in and how to pass context between them. Reorder/disable/insert steps here, or PUT a new spec to /pipeline-spec at runtime, to see the pipeline actually change behavior.",
+  "steps": [
+    {
+      "name": "validator",
+      "url": "http://127.0.0.1:8001",
+      "enabled": true
+    },
+    {
+      "name": "fraud_detector",
+      "url": "http://127.0.0.1:8002",
+      "enabled": true
+    },
+    {
+      "name": "compliance",
+      "url": "http://127.0.0.1:8003",
+      "enabled": true
+    },
+    {
+      "name": "custom_rules",
+      "url": "http://127.0.0.1:8004",
+      "enabled": true
+    }
+  ]
+}

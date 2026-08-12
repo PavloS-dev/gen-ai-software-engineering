@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Real git pre-push hook — blocks `git push` if test coverage is below 80%.
+# Install with: git config core.hooksPath homework-7/scripts
+# (or copy this file to .git/hooks/pre-push in the repo root).
+exec "$(dirname "${BASH_SOURCE[0]}")/check_coverage.sh"

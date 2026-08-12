@@ -1,0 +1,20 @@
+import copy
+
+import pytest
+
+VALID_TRANSACTION = {
+    "transaction_id": "TXN100",
+    "timestamp": "2026-03-16T09:00:00Z",
+    "source_account": "ACC-1001",
+    "destination_account": "ACC-2001",
+    "amount": "1500.00",
+    "currency": "USD",
+    "transaction_type": "transfer",
+    "description": "Test transaction",
+    "metadata": {"channel": "online", "country": "US"},
+}
+
+
+@pytest.fixture
+def valid_transaction() -> dict:
+    return copy.deepcopy(VALID_TRANSACTION)
